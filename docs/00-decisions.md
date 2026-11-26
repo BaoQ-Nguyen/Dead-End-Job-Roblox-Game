@@ -206,12 +206,111 @@ All numbers below are starting values. They must live in **one economy config mo
 - Team Create in Studio for building (Bao + artist + coder).
 - Plan: code lives in Git (files, later synced with Rojo); maps/builds live in the Team Create place.
 
+## Round 9 (2026-11-22) - LAUNCH SCOPE LOCKED
+
+| System | Launch version (v1) | Later update |
+|---|---|---|
+| Debt | One big **debt bar + Pay button** at the hub ATM. **Debt Collector NPC** taunts players who ignore it. | Installments, deadlines, early reward / late fees (round 6 design kept for later) |
+| Death | Revive window (Easy 30s / Hard 15s). If not revived -> **spectate** teammates until shift ends. | Ghost helper |
+| Gacha | **Contract roulette** + **class pulls**. | Mystery crates |
+| Class pull intro | Every new player gets **1 free class pull right after the Trial Shift**. This is how the class system is introduced - no reading required. | - |
+| Shop | **4 items** (draft: Energy Drink, Flashlight Battery, Salt, Medkit). | Rest of the item list |
+
+(Supersedes the 'Pending Bao's decisions' list in Round 7.)
+
+## Round 10 (2026-11-23) - SHIFT REDESIGN: ONE RULE (Bao)
+
+### The only rule: finish your tasks on time
+- Replaces the rule-card system (too many rules, too much to build and draw). The old rule pool is parked.
+- Every task that pops up has its **own time limit**. Fail to finish it in time -> the **monster (the Manager)** appears and attacks.
+- **Warning effects** as time runs out: lights flicker, the store shakes a bit. (Cheap to build: code/effects, no new art.)
+
+### The villain: THE MANAGER (Bao)
+- The abusive boss: "You didn't finish your task!!!" Fits the whole theme.
+- Look: funny at a distance (old, bald, fat boss), genuinely scary up close.
+
+### Manager behaviour - AGREED (2026-11-23)
+- **Each missed task = the Manager comes out and knocks down 1 player.** 3 overdue tasks -> he knocks down 3 players. After his last knockdown he yells **"GET BACK TO WORK!"** and returns to his office. (Replaces 'finish the overdue work' banish idea - no janky instant despawn.)
+- Targets the **nearest player**. A downed player can't be knocked again; he moves to the next nearest.
+- **While the Manager is out, task timers pause and no new tasks spawn** (prevents a death spiral). In-world: everyone freezes when the boss walks the floor.
+- During calm phases he sits in his office, visible through the blinds.
+- Stun item (salt replacement, TBD) stuns him briefly to protect a teammate. It never removes him.
+- **No strike system.** One rule, one consequence, one dial.
+
+### Knockdowns + revives - AGREED (2026-11-23)
+- Knocked-down players have a **revive timer**. **Reviving requires a Medkit**: a medkit can revive yourself OR a teammate (a real choice).
+- If nobody revives them in time -> out for the rest of that shift -> **spectate**.
+- (Replaces: 'teammates can revive freely within the window'.)
+
+### Difficulty - draft (tier ladder pending Bao)
+- Difficulty = **task timer length + how many tasks appear at once** (+ revive timer length). Each task shows a countdown ring with seconds in the middle.
+- Warning effects (lights flicker, store shakes) trigger when a task's ring is about to run out.
+- Draft ladder: 50x long timers/few tasks/30s revive; 100x medium/more/25s; 200x short/many/20s; 500x very short/constant/15s.
+
+### Trial Shift
+- The Manager is **slow** in the Trial Shift, so new players have time to finish tasks / get away. New players see him at least once.
+
+## Round 11 (2026-11-26)
+
+### Medkits - AGREED
+- **Trial Shift:** every new player is given 1 free medkit so they learn what it does.
+- **After the Trial Shift:** medkits are **rare / hard to find** as loot in a shift (random hidden spot). Shop sells them (see 4-item shop). Solo first-medkit boost still applies.
+
+### Stun item: DONUT - AGREED (replaces salt / coffee)
+- Throw a donut at the Manager -> he stops to eat it (stun). Never removes him.
+
+### The Manager look - AGREED
+- **Fat, huge, ugly** as a running gag - funny from a distance, scary up close.
+
+### Knockdown sequence - AGREED
+1. Manager catches a player -> short grab moment, he shouts **"YOU'RE FIRED!"** -> player is **down**.
+2. Downed player has a revive timer (medkit only - self or teammate).
+3. Timer runs out -> **blurred, desaturated death screen** with big text (style inspired by GTA's "WASTED", but our own word - proposed **"FIRED"**) -> switch to **spectating**.
+- Keep the grab short (~1.5s) so it doesn't stall the game.
+
+### Shop - AGREED (2026-11-26): Energy Drink (speed 10s), Stopwatch (freeze one task timer 10s), Donut (stun Manager), Medkit (revive self or teammate).
+
+### Tier ladder - AGREED (2026-11-26)
+- **50x / 100x / 200x / 500x.** Harder tier = shorter task timers + more tasks at once + shorter revive timer. Task timers are constant *within* a tier.
+- Draft unlocks: 50x L1, 100x L5, 200x L10, 500x L20.
+- Pay per shift ($60 x multiplier): 50x $3,000 / 100x $6,000 / 200x $12,000 / 500x $30,000. Replaces the round-6 10x-200x table.
+- **Debt must be rescaled** to match (round-6 $50,000 is too small vs 500x pay). Draft: **$250,000**, tune in playtests. All in the economy config.
+
+## Round 12 (2026-11-26) - LOOK & FEEL
+
+### Store (Job 1 map)
+- **Layout approved:** storage (back left), Manager's office with window+blinds facing the floor (back centre), walk-in freezer (back right), back door to alley + dumpster between storage and office, back corridor, 3 wide aisles with loops around both ends, drink fridges left wall, ramen station front left, counter front right, glass doors front centre, tables outside.
+- **Brand:** fictional chain **Moonlight 24 (달빛24)**. Vibe inspired by Korean chains (GS25 feel) but **no real brand names, logos or sign designs**.
+- **Colour theme:** sky blue + white (moved away from purple, which reads as the real chain CU).
+- No alcohol anywhere (drinks = soft drinks only).
+- Aisles/doors sized for the huge Manager, not the player.
+
+### The Manager - visual design APPROVED (ChatGPT concept sheet)
+- ~2x player height, extremely fat and hunched, Roblox-style blocky limbs.
+- White short-sleeve shirt with buttons straining/popping, sky-blue Moonlight 24 vest, too-short navy tie, MANAGER name badge.
+- Bald with greasy comb-over, small round glasses that **glow solid white** (emissive), unnaturally wide toothy grin.
+- Props: clipboard ("Store Check" list) + stopwatch.
+- Two states: calm (sits in office, watching through blinds) and angry/chasing (mouth open shouting, glasses blazing).
+- ~~Production plan: custom Blender model.~~ **CHANGED 2026-11-26 (Bao):** build the Manager from **Roblox catalog avatar parts** (body, head, hair) on a standard R15 rig, scaled ~2x, plus **our own** custom clothing (Moonlight 24 shirt/vest with MANAGER badge), our own face, and Studio-made props (glowing neon glasses, clipboard, stopwatch). Standard R15 rig = Roblox animations + pathfinding work out of the box; custom anims only for grab + "YOU'RE FIRED!", donut stun. Full custom model = optional later upgrade.
+- Avoid catalog items with other creators' logos/branding (e.g. arm logo, 3-stripe shoes). Record every catalog asset ID used, since third-party items can be removed.
+
+## Round 13 (2026-11-26) - PLATFORMS
+- Target platforms: **PC, mobile (phone/tablet) AND console (Xbox/PlayStation)**. Must run well on all. (VR not supported.)
+- Every action must work with **mouse/keyboard, touch, AND gamepad** (tasks = one hold button; shove, items, throw donut each mapped to gamepad buttons; menus navigable with a controller).
+- UI must be readable from a sofa on a TV (larger text, high contrast).
+- Performance budget = low-end phones / older consoles.
+- Design never relies on chat (already a rule) - chat is limited on console.
+- Publish settings: tick **Console** in Devices (business chat to action).
+
 ## Open questions (to resolve in Phase 1)
 - Game name.
 - Medkits in co-op: same drop rate, and can a medkit also be used on a teammate?
 - Full list of funny titles + exact EXP values (balance pass later).
 
 ## Parked ideas (maybe later)
+
+### Rule-card system + 10-rule pool (parked 2026-11-23)
+- Replaced by the single 'finish tasks on time' rule. Old draft pool: no reflection don't serve; door chime press GREET; phone rings 3x don't answer; lights flicker stand under a light; music changes freeze; freezer above 0 don't open; knocking on staff door don't open; customer wants item we don't sell point to exit; shelves rearranged fix before 4AM; 3AM everyone behind the counter. Candidates for future events/jobs.
 
 ### The Mimic (parked 2026-11-21: too complex for new players / young kids; candidate for a future event or update)
 - **Rare event.** Not every shift has mimics at all (job decides). At most 1 per shift at low tiers; more / shorter timers at high tiers.

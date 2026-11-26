@@ -25,3 +25,6 @@ desktop.ini
 # Secrets
 .env
 *.key
+
+# Office lock files
+~$*
