@@ -31,10 +31,17 @@ Review by `code-reviewer`: no must-fix items; 3 should-fix (tier type, `ReviveTi
 - **Producer (build):** `DeepFreeze` lives in a new `src/shared/Util` folder for shared helpers. The `Tier` type is defined in ShiftConfig and reused by TaskConfig.
 - **Producer (build):** `ManagerConfig.ReturnSpeed = 14` is not in the spec. It's set to match `ChaseSpeed` until playtests say otherwise; Design may want to confirm it.
 
+## luau-lsp setup (same session)
+- Bao installed the VS Code extension "Luau Language Server" (JohnnyMorganz, v1.70.1). The Producer created `.vscode/settings.json`: Roblox API on, sourcemap auto-built from `default.project.json` (writes `sourcemap.json`). Both files are git-ignored (per-computer), so the coder needs the same setup on his PC.
+- First check found 5 errors, all `Unknown require: unsupported path` in the Hello test scripts: the `:: ModuleScript` cast hid which module was loaded, so the configs showed as `any` (the reviewer's open question, now confirmed). Fixed: server uses plain paths (`ReplicatedStorage.Shared.Config.ShiftConfig`), client keeps `WaitForChild` without the cast.
+- After the fix, `luau-lsp analyze` on `src` reports 0 errors. A test with `ActiveTier = "50X"` (scratch copy, not the real file) is flagged: *expected "50x", got "50X"*.
+- **Rule from now on:** require modules by path (server) or `WaitForChild` without a `:: ModuleScript` cast (client), so types reach the editor.
+
 ## Problems / known issues
-- **Rojo did not sync `TaskConfig.luau` into Studio.** The other files synced. The file on disk is correct, and the new code was tested in Studio with a temporary copy: it loads and everything is locked. This is the same flaky Rojo file watcher seen in Milestone 1. Fix: Ctrl+C the running `rojo serve`, start it again, click Connect in the Studio Rojo plugin.
+- **Rojo did not sync `TaskConfig.luau` into Studio at first.** An old `rojo serve` from 2026-12-01 was still running in another window. Bao stopped it (`Stop-Process -Name rojo`), restarted `rojo serve` and reconnected; everything synced and a Play test passed (both Hello lines, all configs locked).
+- Output shows `rbxassetid://203785492 ... Asset type does not match` on Play. It isn't from our code and was there before these changes; look at it if it's still there once the store is built.
 - The `Tier` type catches typos, but it does not force every task to have a timer for every tier. When the task system is built (Milestone 3) it should check this once at startup.
-- Not done (low value for now): `.gitignore` exception for `.rbxm` models; the review's note on how the test scripts `require` the configs is checked during the luau-lsp setup.
+- Not done (low value for now): `.gitignore` exception for `.rbxm` models.
 
 ## Next step
-luau-lsp setup (Bao walkthrough). Milestone 2 is still blocked on Business (Community + Team Create place).
+luau-lsp is set up. Milestone 2 (grey-box store) is still blocked on Business (Community + Team Create place).

@@ -4,11 +4,13 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local configFolder = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
-local ShiftConfig = require(configFolder:WaitForChild("ShiftConfig") :: ModuleScript)
-local TaskConfig = require(configFolder:WaitForChild("TaskConfig") :: ModuleScript)
-local ManagerConfig = require(configFolder:WaitForChild("ManagerConfig") :: ModuleScript)
-local ItemConfig = require(configFolder:WaitForChild("ItemConfig") :: ModuleScript)
+-- On the server everything in ReplicatedStorage already exists when scripts
+-- start, so plain paths are safe (and let luau-lsp see each config's types).
+local configFolder = ReplicatedStorage.Shared.Config
+local ShiftConfig = require(configFolder.ShiftConfig)
+local TaskConfig = require(configFolder.TaskConfig)
+local ManagerConfig = require(configFolder.ManagerConfig)
+local ItemConfig = require(configFolder.ItemConfig)
 
 local enabledTasks = 0
 for _, taskDefinition in TaskConfig.Tasks do

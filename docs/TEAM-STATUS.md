@@ -54,8 +54,9 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 
 ## Code lane (updated 2026-12-02, Producer)
 - **Milestone 1 (Rojo setup) DONE + reviewed.** `code-reviewer` found no must-fix issues; cleanups done (tier type, `DownedTimeLimit`, locked config tables via `src/shared/Util/DeepFreeze`). Config matches spec.
-- Rojo 7.7.1 file watcher is flaky (missed `TaskConfig.luau` on 2026-12-02): restart `rojo serve` + Connect when Studio looks out of date.
-- Now: luau-lsp setup (Bao walkthrough). Milestone 2 (grey-box store) waits on Business: Team Create place.
+- **luau-lsp set up** (VS Code extension + git-ignored `.vscode/settings.json`, sourcemap auto-built). `src` checks with 0 errors. Rule: require by path (server) or `WaitForChild` without `:: ModuleScript` (client) so types reach the editor.
+- If Studio looks out of date: check for an old `rojo serve` still running (`Stop-Process -Name rojo`), restart it, click Connect.
+- Next: Milestone 2 (grey-box store), waiting on Business: Team Create place.
 - Latest report: `docs/reports/2026-12-02-milestone-1-review-fixes.md`.
 
 ## Cross-lane items (open)
@@ -68,6 +69,7 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 - [ ] Code → Business/Bao: Rojo is synced into cloud place "Dead End Job" (placeId 71132916996452). Is this the final Team Create place, or will code move to a new Community-owned place?
 
 ## Change log (newest first, ~15 lines max)
+- 2026-12-02 00:45 Producer: luau-lsp set up with Bao; fixed Hello test scripts' requires (configs showed as `any`); `src` checks clean; Play test OK.
 - 2026-12-02 00:30 Producer: code-reviewer reviewed Milestone 1 (no must-fix); fixed tier type, `ReviveTime` -> `DownedTimeLimit`, locked config tables, unit comments; Bao decided medkit hold 3s for self + teammate (Round 15). Report `docs/reports/2026-12-02-milestone-1-review-fixes.md`.
 - 2026-12-02 00:16 Producer: first Producer session - verified staff agents + Studio MCP; committed team restructure and pushed (incl. Milestone 1 commit fc3d769); ticked restructure item.
 - 2026-12-02 00:10 Consultant: restructure - Claude Code = Producer (owns all lanes), added `game-designer` + `publisher` agents, chats become read-only consultants; CLAUDE.md Producer section; business handover copied to `docs/handover/`.
@@ -80,5 +82,4 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 - 2026-11-26 21:35 Design: donut supply decided (hidden, 2/shift); Manager shouts YA!/AISH! (kid-safe). Spec + decisions updated.
 - 2026-11-26 21:30 Design: moved the master board into the repo (this file) so Claude Code can use it; added Code lane, procedure, and `docs/reports/`.
 - 2026-11-26 21:20 Design: created shared board; added CLAUDE.md + prototype spec; Code started Milestone 1; Manager charge decided; console added.
-- 2026-11-26 Design: art briefs (EN + VI); Manager from catalog parts; store brand Moonlight 24.
 - 2026-11-22 Design: handover to Business chat (`handover/business-setup-handover.md` in the project).
