@@ -3,7 +3,18 @@
 ## What this is
 A co-op (1-4) Roblox horror game. Players work a night shift at a Korean convenience store ("Moonlight 24"), finish tasks before their timers run out, or the Manager comes out and knocks them down ("YOU'RE FIRED!"). Survive until 6AM.
 
+## Team status board + reports (do this EVERY session)
+Several Claudes work on this game (Game Design chat, Business & Setup chat, Cowork, and you). They stay in sync through `docs/TEAM-STATUS.md`.
+1. **Start of every session:** read `docs/TEAM-STATUS.md` before anything else. Check Cross-lane items addressed to Code.
+2. **After each milestone, or at the end of any session where code or the Studio place changed:**
+   - write a report `docs/reports/YYYY-MM-DD-<topic>.md` using the template in `docs/reports/README.md`;
+   - update ONLY the **Code lane** in `docs/TEAM-STATUS.md` (current state, short) and add a dated line to its Change log;
+   - commit the report + board update together with the work.
+3. If a design question comes up, add it to Cross-lane items as "Code → Design" and ask Bao - don't guess.
+4. Follow the full procedure written at the top of `docs/TEAM-STATUS.md`.
+
 ## Source of truth (read before every task)
+0. `docs/TEAM-STATUS.md` - what everyone is doing right now.
 1. `docs/02-prototype-spec.md` - WHAT TO BUILD NOW (Phase 2). Scope wins over everything else.
 2. `docs/00-decisions.md` - full design decision log (newest rounds override older ones).
 Do NOT build anything outside the current milestone or listed as out of scope. If something is unclear or missing in the docs, ask Bao instead of inventing design.
