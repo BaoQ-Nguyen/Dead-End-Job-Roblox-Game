@@ -10,7 +10,11 @@
 	Players survive by dodging around shelves, donuts and the Energy Drink.
 
 	The donut stun length lives in ItemConfig (it's the donut's effect).
+
+	Units: time in seconds, distance in studs, speed in studs per second.
 ]]
+
+local deepFreeze = require(script.Parent.Parent.Util.DeepFreeze)
 
 export type ManagerConfigType = {
 	Scale: number,
@@ -41,13 +45,14 @@ export type ManagerConfigType = {
 }
 
 local ManagerConfig: ManagerConfigType = {
-	-- Size multiplier on a standard R15 rig (~2x player height).
+	-- Size multiplier (not studs) on a standard R15 rig (~2x player height).
 	Scale = 2, -- TODO tune
 
-	-- Normal walking speed while hunting a player. Slower than a player (16).
+	-- Normal walking speed while hunting a player, studs/second. Slower than a player (16).
 	ChaseSpeed = 14, -- TODO tune
 
-	-- Speed while walking back to his office after "GET BACK TO WORK!".
+	-- Speed while walking back to his office after "GET BACK TO WORK!", studs/second.
+	-- Build choice (not in the spec): same as ChaseSpeed until playtests say otherwise.
 	ReturnSpeed = 14, -- TODO tune
 
 	-- The telegraphed charge: stomp + shout, then a short burst of speed.
@@ -55,7 +60,7 @@ local ManagerConfig: ManagerConfigType = {
 		TriggerRange = 25, -- studs; target must be this close... TODO tune
 		RequiresLineOfSight = true, -- ...and visible (not behind a shelf)
 		WindupTime = 0.7, -- seconds of stomp + shout warning. TODO tune
-		Speed = 26, -- burst speed. TODO tune
+		Speed = 26, -- burst speed, studs/second. TODO tune
 		Duration = 2, -- seconds the burst lasts. TODO tune
 		Cooldown = 5, -- seconds before he can charge again. TODO tune
 	},
@@ -63,7 +68,7 @@ local ManagerConfig: ManagerConfigType = {
 	-- How close he must get to grab someone, in studs.
 	CatchRange = 4, -- TODO tune
 
-	-- Length of the grab before the target goes down.
+	-- Length of the grab before the target goes down, in seconds.
 	GrabDuration = 1.5, -- TODO tune
 
 	-- Each missed task adds this many knockdowns to his quota.
@@ -72,8 +77,8 @@ local ManagerConfig: ManagerConfigType = {
 	-- PathfindingService agent, sized for a ~2x R15 body so he
 	-- doesn't plan routes through gaps he can't fit through.
 	Pathfinding = {
-		AgentRadius = 4, -- TODO tune once the store is built
-		AgentHeight = 10, -- TODO tune once the store is built
+		AgentRadius = 4, -- studs. TODO tune once the store is built
+		AgentHeight = 10, -- studs. TODO tune once the store is built
 		AgentCanJump = false,
 	},
 
@@ -86,4 +91,4 @@ local ManagerConfig: ManagerConfigType = {
 	},
 }
 
-return ManagerConfig
+return deepFreeze(ManagerConfig)

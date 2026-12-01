@@ -306,6 +306,9 @@ All numbers below are starting values. They must live in **one economy config mo
 - **Donuts:** hidden around the store like medkits (prototype: 2 per shift, carry max 1). Shop selling donuts = later.
 - **Manager shouts:** Korean flavour but kid-safe. Charge warning "YA!" (야!), frustration "AISH!". Bao asked for "Shibal" - not used: it's real Korean profanity (= f***), breaks Roblox rules for a 9-16 audience and would be filtered/moderated.
 
+## Round 15 (2026-12-02)
+- **Medkit revive hold time:** the same hold (3s at 50x) for both a self-revive and reviving a downed teammate.
+
 ## Open questions (to resolve in Phase 1)
 - Game name.
 - Medkits in co-op: same drop rate, and can a medkit also be used on a teammate?

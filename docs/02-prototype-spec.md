@@ -50,7 +50,7 @@ Warnings: when any task is under 5s: lights flicker; under 2s: small camera shak
 
 ## Downed / revive / spectate
 - Downed: crawl very slowly (speed ~2), revive timer 30s (50x).
-- **Revive needs a Medkit**: holder can use it on self, or hold on a downed teammate (3s).
+- **Revive needs a Medkit**: holder can use it on self, or hold on a downed teammate. Same 3s hold either way (decided 2026-12-02).
 - Timer runs out -> blurred/desaturated screen + big "FIRED" text -> spectate a living teammate (cycle with left/right).
 - Medkit supply (prototype): each player starts with 0; **1 medkit spawns at a random hidden spot** each shift; solo players get a **50%** chance of a second one until they find the first. (Trial Shift free medkit comes later.)
 

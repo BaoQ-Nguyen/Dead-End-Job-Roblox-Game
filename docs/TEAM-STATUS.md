@@ -36,7 +36,8 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 
 ---
 
-## Design lane (updated 2026-11-26 21:30, Game Design chat)
+## Design lane (updated 2026-12-02, Producer)
+- 2026-12-02: medkit revive hold = same 3s for self-revive and teammate revive (Round 15).
 - **Phase 1 design mostly done; Phase 2 grey-box prototype started.**
 - Core rule: finish tasks before their timer runs out. Missed task = Manager comes out and knocks down nearest player ("YOU'RE FIRED!"). Medkit revives (self or teammate), otherwise FIRED screen then spectate. Donut stuns him. Tiers 50x/100x/200x/500x.
 - Prototype answers given to Code: donuts hidden like medkits (2/shift, carry 1); shouts "YA!" (charge) + "AISH!" - no real profanity; no player sprint; Manager speed 14 + telegraphed charge (~26 speed, ~2s, cooldown ~5s); solo medkit boost 50%; downed crawl ~2; shove range 6 / push 8.
@@ -51,11 +52,11 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 - Latest Business report: `docs/reports/2026-12-01-business-setup-status.md`. Business chat writes a report in `docs/reports/` for each working session from now on (Bao's request).
 - Then: add coder as GitHub collaborator; write his PC setup guide (Git, VS Code, Rokit `rokit install`, `rojo plugin install`, extensions); team rule "git pull before connecting Rojo".
 
-## Code lane (updated 2026-12-01 23:35, Claude Code)
-- **Milestone 1 (Rojo setup) DONE.** Live sync verified in Studio (place "Dead End Job", placeId 71132916996452). Config matches latest spec (YA!/AISH!, donuts 2/shift carry 1).
-- Rojo 7.7.1 crashed once in its file watcher; restart `rojo serve` + Connect if it happens again.
-- Next: luau-lsp setup (Bao agreed). Milestone 2 (grey-box store) waits on Business: Team Create place.
-- Latest report: `docs/reports/2026-12-01-milestone-1-rojo-setup.md`.
+## Code lane (updated 2026-12-02, Producer)
+- **Milestone 1 (Rojo setup) DONE + reviewed.** `code-reviewer` found no must-fix issues; cleanups done (tier type, `DownedTimeLimit`, locked config tables via `src/shared/Util/DeepFreeze`). Config matches spec.
+- Rojo 7.7.1 file watcher is flaky (missed `TaskConfig.luau` on 2026-12-02): restart `rojo serve` + Connect when Studio looks out of date.
+- Now: luau-lsp setup (Bao walkthrough). Milestone 2 (grey-box store) waits on Business: Team Create place.
+- Latest report: `docs/reports/2026-12-02-milestone-1-review-fixes.md`.
 
 ## Cross-lane items (open)
 - [ ] Business → Code/Bao: **before Milestone 2** - Community created, place published (Creator = Community), Team Create ON, Devices = Computer + Phone + Tablet + Console (VR off), private. Then Bao opens that place and reconnects Rojo.
@@ -67,6 +68,7 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 - [ ] Code → Business/Bao: Rojo is synced into cloud place "Dead End Job" (placeId 71132916996452). Is this the final Team Create place, or will code move to a new Community-owned place?
 
 ## Change log (newest first, ~15 lines max)
+- 2026-12-02 00:30 Producer: code-reviewer reviewed Milestone 1 (no must-fix); fixed tier type, `ReviveTime` -> `DownedTimeLimit`, locked config tables, unit comments; Bao decided medkit hold 3s for self + teammate (Round 15). Report `docs/reports/2026-12-02-milestone-1-review-fixes.md`.
 - 2026-12-02 00:16 Producer: first Producer session - verified staff agents + Studio MCP; committed team restructure and pushed (incl. Milestone 1 commit fc3d769); ticked restructure item.
 - 2026-12-02 00:10 Consultant: restructure - Claude Code = Producer (owns all lanes), added `game-designer` + `publisher` agents, chats become read-only consultants; CLAUDE.md Producer section; business handover copied to `docs/handover/`.
 - 2026-12-01 23:55 Other: added Code staff subagents (`.claude/agents/`) + planned Art lane to Who's who; cross-lane note for Code.

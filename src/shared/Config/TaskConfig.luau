@@ -12,7 +12,15 @@
 	TimerByTier = seconds players have to finish the whole task, per difficulty.
 	Enabled = false means the task exists in data but won't spawn yet
 	(Trash + Freezer come in milestone 6, per the build order).
+
+	The task keys (Mop, Serve, Restock, Trash, Freezer) are also the names of
+	the task spots in the map - keep them identical.
 ]]
+
+local deepFreeze = require(script.Parent.Parent.Util.DeepFreeze)
+local ShiftConfig = require(script.Parent.ShiftConfig)
+
+type Tier = ShiftConfig.Tier
 
 export type StepKind = "Hold" | "PickUp" | "Deliver"
 
@@ -26,7 +34,7 @@ export type TaskDefinition = {
 	DisplayName: string,
 	Enabled: boolean,
 	Steps: { TaskStep },
-	TimerByTier: { [string]: number },
+	TimerByTier: { [Tier]: number }, -- seconds to finish the whole task
 }
 
 export type TaskConfigType = {
@@ -84,4 +92,4 @@ local TaskConfig: TaskConfigType = {
 	},
 }
 
-return TaskConfig
+return deepFreeze(TaskConfig)

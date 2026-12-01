@@ -4,7 +4,10 @@
 	Items players can hold and use. Prototype: Medkit + Donut.
 	Energy Drink + Stopwatch are stretch goals: their data is here,
 	but Enabled = false until we decide to build them.
+	Units: time in seconds, speed in studs per second.
 ]]
+
+local deepFreeze = require(script.Parent.Parent.Util.DeepFreeze)
 
 export type MedkitConfig = {
 	Enabled: boolean,
@@ -45,7 +48,9 @@ local ItemConfig: ItemConfigType = {
 	Medkit = {
 		Enabled = true,
 		StartCount = 0, -- players start each shift with no medkit
-		ReviveHoldDuration = 3, -- hold on a downed teammate to revive them
+		-- Seconds to hold the revive prompt. Same for both: reviving a downed
+		-- teammate, and a downed holder reviving themselves (Bao, 2026-12-02).
+		ReviveHoldDuration = 3,
 		CanUseOnSelf = true, -- a downed holder can revive themselves
 		SpawnsPerShift = 1, -- hidden at one random medkit spot each shift
 		-- Solo only: chance of a second medkit spawning, until the first is found.
@@ -64,7 +69,7 @@ local ItemConfig: ItemConfigType = {
 	EnergyDrink = {
 		Enabled = false,
 		Duration = 10, -- seconds of speed boost
-		WalkSpeed = 22, -- TODO tune (placeholder, not decided yet)
+		WalkSpeed = 22, -- studs/second. TODO tune (placeholder, not decided yet)
 	},
 
 	Stopwatch = {
@@ -73,4 +78,4 @@ local ItemConfig: ItemConfigType = {
 	},
 }
 
-return ItemConfig
+return deepFreeze(ItemConfig)
