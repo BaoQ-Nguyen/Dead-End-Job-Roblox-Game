@@ -51,18 +51,21 @@ At the end of every milestone, or any session where code/the place changed, writ
 - Latest Business report: `docs/reports/2026-12-01-business-setup-status.md`. Business chat writes a report in `docs/reports/` for each working session from now on (Bao's request).
 - Then: add coder as GitHub collaborator; write his PC setup guide (Git, VS Code, Rokit `rokit install`, `rojo plugin install`, extensions); team rule "git pull before connecting Rojo".
 
-## Code lane (last known, written by Design on 2026-11-26; Claude Code please overwrite)
-- Milestone 1 in progress: `default.project.json` + `src/` created (uncommitted at 21:30). Testing in a local Place1.
-- Next: Milestone 2 (grey-box store) - waits on Business: real Team Create place.
+## Code lane (updated 2026-12-01 23:23, Claude Code)
+- Milestone 1 (Rojo setup) **almost done**: `default.project.json`, `src/` folders and 4 config modules committed + pushed. Project builds with Rojo. Live Studio sync not confirmed yet (Bao: Connect in Rojo plugin, check hello lines).
+- To finish M1: bring config up to latest spec (shouts YA!/AISH!, donuts 2/shift carry 1) - data only.
+- Then: suggest luau-lsp. Milestone 2 (grey-box store) waits on Business: Team Create place.
+- Latest report: `docs/reports/2026-12-01-milestone-1-rojo-setup.md`.
 
 ## Cross-lane items (open)
 - [ ] Business → Code/Bao: **before Milestone 2** - Community created, place published (Creator = Community), Team Create ON, Devices = Computer + Phone + Tablet + Console (VR off), private. Then Bao opens that place and reconnects Rojo.
 - [ ] Business: experience name must not be "Dead End Job" before going public. Final game name undecided (Design + Bao).
 - [ ] Business: teammates get Developer role; coder gets GitHub access.
-- [ ] Business → Code: commit + push all outstanding work (repo has ~1 week uncommitted + 1 unpushed commit), including `docs/reports/2026-12-01-business-setup-status.md`.
+- [x] Business → Code: commit + push all outstanding work (repo has ~1 week uncommitted + 1 unpushed commit), including `docs/reports/2026-12-01-business-setup-status.md`. Done 2026-12-01 by Claude Code (3 commits, pushed to `origin/main`).
 - [ ] Design: add console line to the Vietnamese art brief (file was open in Word).
 
 ## Change log (newest first, ~15 lines max)
+- 2026-12-01 23:23 Code: committed + pushed all outstanding work (design docs, board + reports, Milestone 1 code); wrote report `docs/reports/2026-12-01-milestone-1-rojo-setup.md`; Code lane rewritten.
 - 2026-12-01 23:21 Business: wrote report `docs/reports/2026-12-01-business-setup-status.md`; asked Claude Code to commit + push outstanding work.
 - 2026-12-01 23:17 Business: Community creation paused until team picks a studio name (Milestone 2 still blocked on it).
 - 2026-12-01 23:10 Business: took over Business lane; git email fix confirmed; resuming Community + publish setup.
