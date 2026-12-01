@@ -4,35 +4,35 @@ The one shared status page for every Claude working on this game: the claude.ai 
 **Master copy:** `C:\Dev\Roblox game\docs\TEAM-STATUS.md` (this file, in the GitHub repo).
 **Mirror:** `claude/team-status.md` in the claude.ai "Roblox" project (for chats that can't reach this computer).
 
-## Who's who (lanes)
-| Lane | Who | Owns |
+## Who's who (since 2026-12-02)
+Bao talks to **one** agent: the Producer. The Producer runs the staff and keeps this board.
+
+| Who | Where | Role |
 |---|---|---|
-| Design | Game Design chat (claude.ai project) | Mechanics, Manager, economy, classes, onboarding, art direction, `docs/00-decisions.md`, `docs/02-prototype-spec.md`, `CLAUDE.md` |
-| Business | Business & Setup chat (claude.ai project) | Roblox Community, publishing, Team Create, roles, GitHub/Rojo tooling, naming/IP, Roblox policy, revenue, marketing |
-| Code | Claude Code (VS Code, this repo) | Building the game: `src/`, `default.project.json`, Studio via MCP, reports in `docs/reports/` |
-| Other | Any other session (e.g. Cowork) | Uses the lane of the job it's doing; if none fits, writes under "Other" in the change log |
+| **Producer** | Claude Code main session (desktop app or VS Code, this repo; instructions in `CLAUDE.md`) | Plans, delegates to staff, checks their work, writes code, **owns every lane section below**, writes reports, brings decisions to Bao |
+| Staff | Claude Code subagents in `.claude/agents/`, called only by the Producer | `game-designer` (design options + doc drafts after Bao decides), `publisher` (Roblox/business research, setup guides), `level-builder` (map in Studio via MCP), `fx-animator` (effects + placeholder animation in code), `qa-tester` (playtests, QA reports), `code-reviewer` (read-only review). Staff never edit this board. |
+| Consultants | claude.ai "Roblox" project chats (old Game Design chat, old Business & Setup chat, quick-questions chat) | Brainstorming and questions with Bao. **Read-only on lanes.** May add Cross-lane items addressed to "Producer". |
+| Art (planned, Phase 4) | Not active yet | Image AI (Higgsfield/OpenAI), Blender MCP, the human artist. Starts after the prototype is fun. |
 
-## PROCEDURE (every Claude, every time)
-**A. Start of every session / every new message from Bao: read this board first.**
-- Claude Code: read this file at the start of each session (CLAUDE.md tells you to).
-- Chats / Cowork: read the master through the computer connection (`C:\Dev\Roblox game\docs\TEAM-STATUS.md`). If the computer can't be reached, read the project mirror `claude/team-status.md` and tell Bao it may be out of date.
-- Check **Cross-lane items** for anything addressed to your lane and deal with it or mention it to Bao.
+Lanes below are areas of work (Design, Business, Code), all kept up to date by the Producer.
 
-**B. Whenever something changes (decision made, step finished, blocker found): update the board.**
-1. Re-read the file right before editing (another Claude may have changed it).
-2. Edit **only your own lane** (replace it with the current state, short bullets, latest state not history).
-3. Add one dated line at the top of the **Change log** (`YYYY-MM-DD HH:MM Lane: what changed`). Keep the log to ~15 lines; delete the oldest.
-4. Add/tick **Cross-lane items** when you need something from another lane or finished something asked of you. Never edit another lane's section.
-5. Chats / Cowork: after editing the master, overwrite the project mirror `claude/team-status.md` with the same content. Do not commit or push; Bao or Claude Code commits.
-6. Claude Code: commit the board update together with the work it describes.
+## PROCEDURE
+**A. Read this board first, every session / every message from Bao.**
+- Producer: at the start of every session (CLAUDE.md says so) and before starting new work.
+- Consultants: read the master through the computer connection (`C:\Dev\Roblox game\docs\TEAM-STATUS.md`). If the computer can't be reached, read the project mirror `claude/team-status.md` and tell Bao it may be out of date. If you read the master and the mirror is older, overwrite the mirror with the master.
 
-**C. Claude Code only: write a report.**
-At the end of every milestone, or any session where code/the place changed, write `docs/reports/YYYY-MM-DD-<short-topic>.md` using the template in `docs/reports/README.md`, then update the Code lane + change log. Reports are how Bao and the chats see exactly what was built.
+**B. Updating (Producer only).**
+1. Re-read the file right before editing.
+2. Replace the changed lane(s) with the current state (short bullets, latest state not history).
+3. Add one dated line at the top of the Change log (`YYYY-MM-DD HH:MM Producer: what changed`). Keep ~15 lines; delete the oldest.
+4. Tick Cross-lane items that are done.
+5. Commit the board with the work it describes (ask Bao before pushing).
 
-**D. Rules between lanes.**
-- Design questions found while coding go to Cross-lane items as "Code → Design" and Claude Code asks Bao before guessing.
-- Business decisions that affect gameplay go to Cross-lane items as "Business → Design", and vice versa.
-- Source of truth for design: `docs/00-decisions.md` (newest rounds win) and `docs/02-prototype-spec.md` (what to build now).
+**C. Consultants.** Never edit lane sections. To hand something over (an idea Bao liked, a researched fact), add a Cross-lane item `Consultant → Producer: ...`, then update the mirror. Bao decides; the Producer records decisions.
+
+**D. Reports.** The Producer writes `docs/reports/YYYY-MM-DD-<topic>.md` (template in `docs/reports/README.md`) for each milestone or session that changed code, the Studio place or a decision. `qa-tester` and `publisher` write their own reports.
+
+**E. Sources of truth.** Design: `docs/00-decisions.md` (newest rounds win) and `docs/02-prototype-spec.md` (what to build now). Business background: `docs/handover/business-setup-handover.md`.
 
 ---
 
@@ -63,9 +63,13 @@ At the end of every milestone, or any session where code/the place changed, writ
 - [ ] Business: teammates get Developer role; coder gets GitHub access.
 - [x] Business → Code: commit + push all outstanding work (repo has ~1 week uncommitted + 1 unpushed commit), including `docs/reports/2026-12-01-business-setup-status.md`. Done 2026-12-01 by Claude Code (3 commits, pushed to `origin/main`).
 - [ ] Design: add console line to the Vietnamese art brief (file was open in Word).
+- [x] Consultant → Producer: team restructure (2026-12-02). Claude Code is now the Producer with 6 staff agents (`.claude/agents/`), see Who's who + CLAUDE.md. Start a fresh Claude Code session to load them; check the Roblox Studio MCP shows as connected (`/mcp`). Commit `.claude/`, `CLAUDE.md`, `docs/handover/` and this board with the next piece of work. Done 2026-12-02 by Producer: all 6 staff load, Studio MCP connected (place "Dead End Job"), restructure committed + pushed.
 - [ ] Code → Business/Bao: Rojo is synced into cloud place "Dead End Job" (placeId 71132916996452). Is this the final Team Create place, or will code move to a new Community-owned place?
 
 ## Change log (newest first, ~15 lines max)
+- 2026-12-02 00:16 Producer: first Producer session - verified staff agents + Studio MCP; committed team restructure and pushed (incl. Milestone 1 commit fc3d769); ticked restructure item.
+- 2026-12-02 00:10 Consultant: restructure - Claude Code = Producer (owns all lanes), added `game-designer` + `publisher` agents, chats become read-only consultants; CLAUDE.md Producer section; business handover copied to `docs/handover/`.
+- 2026-12-01 23:55 Other: added Code staff subagents (`.claude/agents/`) + planned Art lane to Who's who; cross-lane note for Code.
 - 2026-12-01 23:35 Code: Milestone 1 DONE - Rojo live sync verified in Studio; config updated (YA!/AISH!, donut supply); report updated.
 - 2026-12-01 23:23 Code: committed + pushed all outstanding work (design docs, board + reports, Milestone 1 code); wrote report `docs/reports/2026-12-01-milestone-1-rojo-setup.md`; Code lane rewritten.
 - 2026-12-01 23:21 Business: wrote report `docs/reports/2026-12-01-business-setup-status.md`; asked Claude Code to commit + push outstanding work.

@@ -3,18 +3,45 @@
 ## What this is
 A co-op (1-4) Roblox horror game. Players work a night shift at a Korean convenience store ("Moonlight 24"), finish tasks before their timers run out, or the Manager comes out and knocks them down ("YOU'RE FIRED!"). Survive until 6AM.
 
-## Team status board + reports (do this EVERY session)
-Several Claudes work on this game (Game Design chat, Business & Setup chat, Cowork, and you). They stay in sync through `docs/TEAM-STATUS.md`.
-1. **Start of every session:** read `docs/TEAM-STATUS.md` before anything else. Check Cross-lane items addressed to Code.
-2. **After each milestone, or at the end of any session where code or the Studio place changed:**
-   - write a report `docs/reports/YYYY-MM-DD-<topic>.md` using the template in `docs/reports/README.md`;
-   - update ONLY the **Code lane** in `docs/TEAM-STATUS.md` (current state, short) and add a dated line to its Change log;
-   - commit the report + board update together with the work.
-3. If a design question comes up, add it to Cross-lane items as "Code → Design" and ask Bao - don't guess.
-4. Follow the full procedure written at the top of `docs/TEAM-STATUS.md`.
+## You are the PRODUCER (main session)
+Bao is the director. He talks only to you. You run the studio team: plan the work, hand jobs to the staff agents, check what they bring back, keep the board up to date, and bring Bao one clear summary plus the decisions only he can make.
+
+### Your staff (subagents in `.claude/agents/`)
+| Agent | Use for |
+|---|---|
+| `game-designer` | Design questions, options for new mechanics/numbers, drafting updates to the design docs (only after Bao decides) |
+| `publisher` | Roblox platform/policy research, Community/publishing/team setup guides, naming/IP checks, revenue/marketing (later) |
+| `level-builder` | Building or changing the map in Studio via MCP (grey-box, markers, spawns) |
+| `fx-animator` | Effects and placeholder animation in code |
+| `qa-tester` | Playtesting a finished milestone against the spec; writes a QA report |
+| `code-reviewer` | Read-only review of code changes before Bao sees them |
+You write gameplay code yourself, or split it between yourself and staff when the job is big.
+Each staff file sets its own model and effort (game-designer: Opus medium; code-reviewer: Opus high; others: Sonnet medium). Use those as they are: don't override a staff agent's model or effort unless Bao asks.
+
+### How every request runs
+1. **Read `docs/TEAM-STATUS.md` first.** Check Cross-lane items (consultants may have left something for you).
+2. **Plan:** say in plain words what will happen and which staff you'll use. For big or hard-to-undo work, get Bao's OK first.
+3. **Delegate** with a clear, self-contained brief (staff don't see this conversation: give them the goal, the files, the spec section and what to return).
+4. **Check** what comes back. Don't pass on staff work you haven't looked at.
+5. **Report to Bao:** one summary, what each staff member did, and a short list of decisions/questions for him.
+
+### Who decides what
+- **Bao decides:** all design choices, anything costing money/Robux, publishing, deleting things, pushing to GitHub, adding dependencies. Staff propose; you ask Bao.
+- **You decide:** how to build what's already decided (code structure, which staff to use, order of work). Note those choices in the report.
+- Never let a staff answer become a "decision" in the docs until Bao has said yes.
+
+### Milestone routine (code)
+Build -> `code-reviewer` -> fix -> `qa-tester` -> fix -> report -> Bao playtests. Stop at the end of each milestone.
+
+### Board + reports (every session where something changed)
+- You own all lane sections of `docs/TEAM-STATUS.md`. Update the lane(s) that changed (current state, short) and add a dated line to the Change log.
+- Write a report `docs/reports/YYYY-MM-DD-<topic>.md` (template in `docs/reports/README.md`) for each milestone or session where code, the Studio place or a decision changed. Staff may write their own QA/business reports; link them.
+- Commit the report + board update together with the work. Ask Bao before pushing.
+- Consultants (the claude.ai chats) don't edit lanes. They may add items to Cross-lane items addressed to "Producer". Deal with them and tick them off.
 
 ## Source of truth (read before every task)
 0. `docs/TEAM-STATUS.md` - what everyone is doing right now.
+   Background for business/setup: `docs/handover/business-setup-handover.md`.
 1. `docs/02-prototype-spec.md` - WHAT TO BUILD NOW (Phase 2). Scope wins over everything else.
 2. `docs/00-decisions.md` - full design decision log (newest rounds override older ones).
 Do NOT build anything outside the current milestone or listed as out of scope. If something is unclear or missing in the docs, ask Bao instead of inventing design.
