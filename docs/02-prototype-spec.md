@@ -39,20 +39,23 @@ Warnings: when any task is under 5s: lights flicker; under 2s: small camera shak
 - Idle: sits in his office (visible through the window).
 - Trigger: each missed task adds 1 to his "knockdown quota". While quota > 0 he is out.
 - While he is out: **task timers pause, no new tasks spawn**.
-- Targets the **nearest standing player** (PathfindingService, agent sized for him). Speed slightly slower than a sprinting player, faster than walking (tune).
+- Targets the **nearest standing player** (PathfindingService, agent sized for him).
+- **Speed (decided 2026-11-26):** players have NO sprint. Manager base chase speed **14** (slower than player walk 16 - he's fat, he waddles). When he has line of sight to his target within ~25 studs he does a **telegraphed charge**: stomps + shout (~0.7s warning), then bursts to **~26 speed for ~2s**, cooldown ~5s. Players survive by dodging around shelves (the loops), donuts, and Energy Drink. All values in ManagerConfig, tune in playtests.
 - On catch: ~1.5s grab, shout "YOU'RE FIRED!" (text bubble for now), target goes down. Quota -1.
 - Quota hits 0 -> shouts "GET BACK TO WORK!" -> walks back to office -> task timers resume.
 - If every player is down/fired -> shift lost.
 - Donut: thrown item; on hit he stops ~4s to eat it (stun). Never removes him.
+- **Donut supply (decided 2026-11-26):** donuts are hidden around the store like medkits - **2 per shift** at random hidden spots (TODO tune), carry max 1 at a time.
+- **Shouts (Korean flavour, kid-safe):** charge warning **"YA!"** (야! = Korean "hey!"); frustration line **"AISH!"** (아이씨, the mild K-drama exclamation). No real profanity anywhere (audience 9-16, Roblox rules).
 
 ## Downed / revive / spectate
-- Downed: can't move (or crawl very slowly), revive timer 30s (50x).
+- Downed: crawl very slowly (speed ~2), revive timer 30s (50x).
 - **Revive needs a Medkit**: holder can use it on self, or hold on a downed teammate (3s).
 - Timer runs out -> blurred/desaturated screen + big "FIRED" text -> spectate a living teammate (cycle with left/right).
-- Medkit supply (prototype): each player starts with 0; **1 medkit spawns at a random hidden spot** each shift; solo players get a boosted chance of a second one until they find the first. (Trial Shift free medkit comes later.)
+- Medkit supply (prototype): each player starts with 0; **1 medkit spawns at a random hidden spot** each shift; solo players get a **50%** chance of a second one until they find the first. (Trial Shift free medkit comes later.)
 
 ## Shove
-- One button, short cooldown (~2s). Pushes the nearest player in front. If they are carrying a box/bag, they drop it.
+- One button, short cooldown (~2s). Pushes the nearest player in front (range ~6 studs, push ~8 studs - funny, tune). If they are carrying a box/bag, they drop it.
 
 ## Controls (all platforms)
 | Action | Keyboard/mouse | Gamepad | Mobile |

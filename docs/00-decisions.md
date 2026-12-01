@@ -302,6 +302,10 @@ All numbers below are starting values. They must live in **one economy config mo
 - Design never relies on chat (already a rule) - chat is limited on console.
 - Publish settings: tick **Console** in Devices (business chat to action).
 
+## Round 14 (2026-11-26)
+- **Donuts:** hidden around the store like medkits (prototype: 2 per shift, carry max 1). Shop selling donuts = later.
+- **Manager shouts:** Korean flavour but kid-safe. Charge warning "YA!" (야!), frustration "AISH!". Bao asked for "Shibal" - not used: it's real Korean profanity (= f***), breaks Roblox rules for a 9-16 audience and would be filtered/moderated.
+
 ## Open questions (to resolve in Phase 1)
 - Game name.
 - Medkits in co-op: same drop rate, and can a medkit also be used on a teammate?
