@@ -21,5 +21,6 @@ print(
 	`[Server] Hello from Moonlight 24! Shift = {ShiftConfig.ShiftDurationSeconds}s, `
 		.. `tier = {ShiftConfig.ActiveTier}, enabled tasks = {enabledTasks}, `
 		.. `Manager chase speed = {ManagerConfig.ChaseSpeed}, `
-		.. `medkit solo bonus = {ItemConfig.Medkit.SoloBonusChance}`
+		.. `medkit solo bonus = {ItemConfig.Medkit.SoloBonusChance}, `
+		.. `donuts per shift = {ItemConfig.Donut.SpawnsPerShift}`
 )

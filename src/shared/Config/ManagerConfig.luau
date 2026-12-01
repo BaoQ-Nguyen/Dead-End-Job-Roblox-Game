@@ -36,6 +36,7 @@ export type ManagerConfigType = {
 		Charge: string,
 		Caught: string,
 		Return: string,
+		Stunned: string,
 	},
 }
 
@@ -76,11 +77,12 @@ local ManagerConfig: ManagerConfigType = {
 		AgentCanJump = false,
 	},
 
-	-- Text bubbles for now (no voice yet).
+	-- Text bubbles for now (no voice yet). Kid-safe: no real profanity anywhere.
 	Shouts = {
-		Charge = "HEY!", -- TODO Bao: pick the charge shout
+		Charge = "YA!", -- 야! = Korean "hey!" - the charge warning
 		Caught = "YOU'RE FIRED!",
 		Return = "GET BACK TO WORK!",
+		Stunned = "AISH!", -- mild K-drama frustration, when a donut stuns him
 	},
 }
 

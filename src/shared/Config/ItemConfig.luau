@@ -17,6 +17,9 @@ export type MedkitConfig = {
 
 export type DonutConfig = {
 	Enabled: boolean,
+	StartCount: number,
+	SpawnsPerShift: number,
+	CarryMax: number,
 	StunDuration: number,
 }
 
@@ -51,6 +54,9 @@ local ItemConfig: ItemConfigType = {
 
 	Donut = {
 		Enabled = true,
+		StartCount = 0, -- found in the store, not handed out
+		SpawnsPerShift = 2, -- hidden at random spots, like medkits. TODO tune
+		CarryMax = 1, -- a player can hold at most this many at once. TODO tune
 		StunDuration = 4, -- seconds the Manager stops to eat it. TODO tune
 	},
 
