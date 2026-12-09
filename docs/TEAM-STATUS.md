@@ -48,8 +48,9 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 ## Business lane (updated 2026-12-09 23:00, Producer)
 - Done: GitHub repo `BaoQ-Nguyen/Dead-End-Job-Roblox-Game` (private, personal-account remote); git email typo fixed and verified. Rojo 7.7.1 pinned in `rokit.toml`; Rojo plugin installed in Studio.
 - **Done 2026-12-09: Roblox Community "Nightweaver Studio" created** (owner BaoPe, spider emblem, 1 member so far, no bio yet). Renaming = 100 Robux, max once per 90 days.
-- Next: teammates join -> "Developer" role (edit experiences) -> get the place under the Community (Creator = Community), private, Team Create ON, devices Computer + Phone + Tablet + Console, VR off -> Bao reconnects Rojo to that place. Open: move the existing "Dead End Job" place, or publish a new one under the Community?
-- Latest Business report: `docs/reports/2026-12-01-business-setup-status.md`. Business chat writes a report in `docs/reports/` for each working session from now on (Bao's request).
+- Next: get the place under the Community -> private, Team Create ON, devices Computer + Phone + Tablet + Console, VR off -> Bao reconnects Rojo. Teammates join -> "Developer" role (Edit + Publish games).
+- `publisher` guide ready: `docs/reports/2026-12-09-move-place-to-community.md`. Recommends **transferring** "Dead End Job" to the Community (free, same place ID, Rojo unchanged; can't go back to a personal account; 30-day wait before re-transfer). Fallback: fresh publish under the Community. Waiting on Bao: path choice, optional settings, verification level, Developer role permissions.
+- Latest Business report: `docs/reports/2026-12-09-move-place-to-community.md`.
 - Then: add coder as GitHub collaborator; write his PC setup guide (Git, VS Code, Rokit `rokit install`, `rojo plugin install`, extensions); team rule "git pull before connecting Rojo".
 
 ## Code lane (updated 2026-12-02, Producer)
@@ -69,6 +70,7 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 - [ ] Code → Business/Bao: Rojo is synced into cloud place "Dead End Job" (placeId 71132916996452). Is this the final Team Create place, or will code move to a new Community-owned place?
 
 ## Change log (newest first, ~15 lines max)
+- 2026-12-09 23:15 Producer: `publisher` wrote guide for moving the place under the Community (recommends ownership transfer); Producer re-checked the official transfer page. Waiting on Bao.
 - 2026-12-09 23:00 Producer: Bao created the Roblox Community "Nightweaver Studio"; Business lane + Milestone 2 cross-lane item updated.
 - 2026-12-02 00:45 Producer: luau-lsp set up with Bao; fixed Hello test scripts' requires (configs showed as `any`); `src` checks clean; Play test OK.
 - 2026-12-02 00:30 Producer: code-reviewer reviewed Milestone 1 (no must-fix); fixed tier type, `ReviveTime` -> `DownedTimeLimit`, locked config tables, unit comments; Bao decided medkit hold 3s for self + teammate (Round 15). Report `docs/reports/2026-12-02-milestone-1-review-fixes.md`.
@@ -82,4 +84,3 @@ Lanes below are areas of work (Design, Business, Code), all kept up to date by t
 - 2026-12-01 23:10 Business: took over Business lane; git email fix confirmed; resuming Community + publish setup.
 - 2026-11-26 21:35 Design: donut supply decided (hidden, 2/shift); Manager shouts YA!/AISH! (kid-safe). Spec + decisions updated.
 - 2026-11-26 21:30 Design: moved the master board into the repo (this file) so Claude Code can use it; added Code lane, procedure, and `docs/reports/`.
-- 2026-11-26 21:20 Design: created shared board; added CLAUDE.md + prototype spec; Code started Milestone 1; Manager charge decided; console added.
