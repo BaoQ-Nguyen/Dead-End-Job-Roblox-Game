@@ -1,6 +1,8 @@
 # Moving the game place under the "Nightweaver Studio" Community - guide
 Written by: Publisher. Date: 2026-12-09. Facts checked on 2026-12-09 (sources at the bottom).
 
+> **DONE 2026-12-09 ~23:31:** Bao transferred "Dead End Job" to Nightweaver Studio (Community ID 777836681) using Path A. Still private. Labels in Path A below corrected to what his screen showed.
+>
 > **Producer check (2026-12-09):** the official ownership-transfer page was re-read independently. It confirms user→group transfer, IDs/URL kept, verified email, 30-day re-transfer wait, 7-day request expiry, and the button names below. It does **not** mention cost: "free" comes from Roblox's Dec 2024 announcement. "No transfer back to a personal account" comes from a DevForum staff reply, not the docs page.
 
 ## Summary and recommendation
@@ -19,11 +21,11 @@ Written by: Publisher. Date: 2026-12-09. Facts checked on 2026-12-09 (sources at
 Where: Creator Hub, https://create.roblox.com/dashboard/creations. Be on your **personal account** in the account switcher (top-left).
 
 1. Open **Creations** and click the **Dead End Job** experience tile.
-2. In the left menu go to **Publish Settings > Game details** (older wording: Configure > Settings). You should see an **Initiate ownership transfer** button.
-3. Click **Initiate ownership transfer**. A **Transfer Details** window explains what happens. Read it, tick/acknowledge, click **Next**.
+2. In the left menu go to **Publish Settings > Game details** (older wording: Configure > Settings). Scroll down to **Owner**: the button there is labelled **Transfer Experience** (docs call it "Initiate ownership transfer"; label seen on Bao's screen 2026-12-09).
+3. Click **Transfer Experience**. A **Transfer Details** window explains what happens. Read it, tick/acknowledge, click **Next**.
 4. Pick **Nightweaver Studio** in the group list (you only see Communities where you can publish experiences; as owner you can).
 5. Type the experience name exactly (Dead End Job) to confirm, then click **Initiate transfer**. The Content Settings page now shows a pending transfer. (To cancel: **Cancel transfer request** on that page. Requests expire after 7 days.)
-6. Switch the account switcher to **Nightweaver Studio**, open the experience (from the notification, or a link) and read **Transfer Details** again, click **Next**, type the name, click **Accept transfer**. Why two steps: the receiving Community must accept; Roblox treats them as two sides even though it is all Bao.
+6. The experience Overview now shows an **"Offer to own Dead End Job"** banner with a **View to accept** button (seen 2026-12-09). Click it (switching the account switcher to **Nightweaver Studio** if asked) and read **Transfer Details** again, click **Next**, type the name, click **Accept transfer**. Why two steps: the receiving Community must accept; Roblox treats them as two sides even though it is all Bao.
 7. Wait a few minutes. Roblox hides the experience from the public and closes its servers during the move (harmless for us, it is private).
 8. Check afterwards: experience now listed under **Nightweaver Studio > Creations > My Experiences**; Place ID still 71132916996452; Publish settings > Manage Audience is still **private** (do not release). If it somehow shows as public, switch it back to private.
 9. Do not transfer it again for 30 days (Roblox rule), so make sure it is the right Community first.
